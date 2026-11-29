@@ -2,6 +2,11 @@
 
 All notable changes to this project are documented in this file.
 
+## 0.6.10
+
+- Index global binding names so checks avoid repeated list scans, without changing diagnostics (#143)
+- Share scope classification across rules without changing diagnostics (#144)
+
 ## 0.6.9
 
 - Share mutation target details across global and superglobal rules without changing diagnostics (#140)
