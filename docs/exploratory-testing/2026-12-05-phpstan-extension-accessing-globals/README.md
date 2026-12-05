@@ -6,12 +6,18 @@ Date: 2026-12-05
 
 PHPStan CLI against the three published configs at commit `e4baaae` (v0.6.10).
 PHP 8.5.9, lockfile PHPStan 2.3.4 / PHPUnit 12.5.42, dependencies already
-installed in the workspace (`composer install` from `composer.lock`; the
-`--frozen`/`--locked` spellings from the run brief do not exist in Composer,
-so the plain frozen lockfile install was used). All probe fixtures, outputs
-and logs lived in a scratch directory created with
-`mktemp -d "$TMPDIR/et.XXXXXX"` and were copied into `evidence/` for this
-report. No temporary files were written outside the scratch directory; no
+installed in the workspace from `composer.lock`. The `--frozen`/`--locked`
+spellings from the run brief do not exist in Composer (both rejected);
+plain `composer install` is the lockfile install. The online attempt
+failed with exit 11 while fetching Packagist metadata (network/tool
+failure, log preserved in [rerun/composer-install.log](evidence/rerun/composer-install.log));
+the lockfile install then succeeded offline against the shared cache
+(exit 0, "Nothing to install", see
+[rerun/composer-install-offline.log](evidence/rerun/composer-install-offline.log)).
+All probe fixtures, outputs and logs lived in a scratch directory created
+with `mktemp -d "$TMPDIR/et.XXXXXX"` and were copied into `evidence/` for
+this report, except for the two deviations below, which were remediated
+before completion. No
 consumer project was installed (a path-repository install would create a
 symlink into this checkout, which the fleet storage policy forbids, and the
 consumer journey was covered by the 2026-10-24 pass). No background
@@ -148,3 +154,28 @@ probe reports `modify.global` under strict.
 - Baseline generation: covered by prior passes, not repeated here.
 
 No unresolved candidates. Product code unchanged; only this report was added.
+
+## Deviation remediation (scratch-directory policy)
+
+Two temporary files were written outside the scratch directory during the
+first attempt, contrary to the run brief:
+
+1. `/tmp/et_scratch_path.txt` — a pointer file holding the scratch path
+   across shell calls. Probes and outputs themselves were in the scratch
+   directory, but the pointer file was misplaced.
+2. `/tmp/pr-body.md` — the body file used to create PR #148.
+
+Both files were removed (verified absent: `ls /tmp/et_scratch_path.txt
+/tmp/pr-body.md` → No such file or directory), and the affected checks
+were rerun from a fresh `mktemp -d "$TMPDIR/et.XXXXXX"` scratch directory
+using only the published evidence fixtures as the known starting state:
+documented totals 36/28/11, j1-basic 22, j2-strict 5, j3-opinionated 6,
+j3-impure-gaps replayed twice (only `time()`/`date()` flagged), and
+`vendor/bin/phpunit` OK (169/484) — all identical to the original runs.
+See [rerun/summary.txt](evidence/rerun/summary.txt) and the rerun outputs
+in `evidence/rerun/`.
+The PR #148 body was also recreated inside the scratch directory
+([rerun/pr-body.md](evidence/rerun/pr-body.md)) and matches the actual PR
+body except for a trailing blank line added by `gh pr view`. The scratch
+directory was discovered across shell calls via `ls -td "$TMPDIR"/et.*`
+instead of a pointer file outside it.

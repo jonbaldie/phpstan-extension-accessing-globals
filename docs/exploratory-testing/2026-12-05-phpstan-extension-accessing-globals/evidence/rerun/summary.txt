@@ -1,0 +1,10 @@
+Rerun inside scratch (2026-12-05, after deviation remediation):
+- composer install (lockfile, offline/shared cache): exit 0, "Nothing to install, update or remove" (composer-install-offline.log)
+- online composer install attempt: exit 11 after "Verifying lock file contents" while downloading packagist metadata (composer-install.log) - network/tool failure, not a product failure. --frozen/--locked are not Composer flags; plain composer install is the lockfile install.
+- documented fixture totals: 36 basic / 28 strict / 11 opinionated (documented-counts.txt)
+- j1-basic: 22 diagnostics (j1-basic.json)
+- j2-strict: 5 diagnostics (j2-strict.json)
+- j3-opinionated: 6 diagnostics (j3-opinionated.json)
+- j3-impure-gaps replayed twice: only time()/date() flagged each time (j3-impure-gaps.json, rerun-impure-gaps.json)
+- phpunit: OK 169 tests, 484 assertions (phpunit.txt)
+- PR #148 body recreated in scratch (pr-body.md) matches gh pr view body except a trailing blank line (pr-148-body-actual.md)
