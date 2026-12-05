@@ -1,0 +1,12 @@
+PHPUnit 12.5.42 by Sebastian Bergmann and contributors.
+
+Runtime:       PHP 8.5.9
+Configuration: /Users/jonathanbaldie/Code-2/github.com/jonbaldie/phpstan-extension-accessing-globals/phpunit.xml
+
+...............................................................  63 / 169 ( 37%)
+............................................................... 126 / 169 ( 74%)
+...........................................                     169 / 169 (100%)
+
+Time: 00:25.781, Memory: 124.50 MB
+
+[30;42mOK (169 tests, 484 assertions)[0m
