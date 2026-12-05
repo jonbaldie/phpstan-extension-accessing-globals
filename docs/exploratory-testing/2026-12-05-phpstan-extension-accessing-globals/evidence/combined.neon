@@ -1,0 +1,4 @@
+includes:
+    - /Users/jonathanbaldie/Code-2/github.com/jonbaldie/phpstan-extension-accessing-globals/config/rules.neon
+    - /Users/jonathanbaldie/Code-2/github.com/jonbaldie/phpstan-extension-accessing-globals/config/rules-strict.neon
+    - /Users/jonathanbaldie/Code-2/github.com/jonbaldie/phpstan-extension-accessing-globals/config/rules-opinionated.neon
