@@ -10,6 +10,7 @@ This extension provides a set of rules to enforce restrictions on accessing and 
 
 -   **`neverAccessGlobals`**: Disallows reading from global variables using the `global` keyword.
 -   **`neverModifyGlobals`**: Prevents modification of the `$GLOBALS` superglobal array.
+-   **`neverModifyGloballyDeclaredVariables`**: Prevents modification of variables declared with the `global` keyword.
 -   **`neverAccessSuperGlobals`**: Forbids accessing superglobal variables like `$_GET`, `$_POST`, `$_SESSION`, etc.
 -   **`neverModifySuperGlobals`**: Forbids modifying superglobal variables.
 -   **`neverAccessSuperGlobalsInNestedScope`**: A weaker version of `neverAccessSuperGlobals` that allows accessing superglobals in the root scope (e.g., in an `index.php` file) but not within functions, methods, or closures.
@@ -89,6 +90,7 @@ If both rulesets are loaded, PHPStan accepts the configuration, but both pairs o
 This enables the following rules:
 - `neverAccessGlobals`
 - `neverModifyGlobals`
+- `neverModifyGloballyDeclaredVariables`
 - `neverAccessSuperGlobals`
 - `neverModifySuperGlobals`
 
